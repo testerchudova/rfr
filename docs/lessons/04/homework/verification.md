@@ -64,4 +64,12 @@
 
 ![Environment в блоке Metadata отчёта Allure3](environment.png)
 
-Доказательства локально сохранены в build/hw04-evidence; личный дневник и сырые логи не входят в Git. GitHub CI и публикация ветки ещё не выполнялись.
+Доказательства локально сохранены в build/hw04-evidence; личный дневник и сырые логи не входят в Git.
+
+## Публикация и диагностика CI — 21 ноября 2026
+
+Открыт [PR №04](https://github.com/testerchudova/rfr/pull/4). В [первом полном CI](https://github.com/testerchudova/rfr/actions/runs/44930265973) changes, frontend и backend завершились успешно. UI-сценарии не начались: StandReadinessExtension через 300 секунд сообщил о неготовом rfr-gql-client. По runAll.log auth и API запущены; front.log подтверждает запуск Vite. Ошибка подготовки сохранена в Allure globals JSON.
+
+Локальный контроль тем же Java HttpClient с HTTP/1.1: Vite с host=localhost отвечает 200 по [::1], но localhost и 127.0.0.1 дают ConnectException. При запуске Vite с --host 127.0.0.1 оба адреса localhost и 127.0.0.1 отвечают 200. Это соответствует [предупреждению Vite о разных адресах localhost](https://vite.dev/config/server-options#server-host).
+
+В команде запуска фронта CI явно указан --host 127.0.0.1. URL приложения и OAuth, таймаут и проверка готовности не менялись. Исправление проверено локальным HTTP-контролем; повторный GitHub CI после публикации исправления ещё требуется.
