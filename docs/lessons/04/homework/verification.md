@@ -73,3 +73,5 @@
 Локальный контроль тем же Java HttpClient с HTTP/1.1: Vite с host=localhost отвечает 200 по [::1], но localhost и 127.0.0.1 дают ConnectException. При запуске Vite с --host 127.0.0.1 оба адреса localhost и 127.0.0.1 отвечают 200. Это соответствует [предупреждению Vite о разных адресах localhost](https://vite.dev/config/server-options#server-host).
 
 В команде запуска фронта CI явно указан --host 127.0.0.1. URL приложения и OAuth, таймаут и проверка готовности не менялись. Исправление проверено локальным HTTP-контролем; повторный GitHub CI после публикации исправления ещё требуется.
+
+Перед повторной сдачей также перенесено [замечание к общему хуку из PR №02](https://github.com/testerchudova/rfr/pull/2#discussion_r4657736182): Java-файлы src/test/java в auth/API проверяются задачей compileTestJava своего модуля. Скрипт и его регрессионные тесты совпадают с исправлением 5f79466 ветки №02. В этой ветке node --test scripts/agent/compile.test.mjs: 8 passed, 0 failed; git diff --check чистый. Новых Java-изменений нет.
