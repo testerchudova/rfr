@@ -120,11 +120,11 @@ jobs:
         working-directory: rfr-gql-client
       - run: ./gradlew :rfr-e2e:installPlaywrightWithDeps
       - run: nohup ./gradlew runAll > runAll.log 2>&1 &
-      - run: nohup npm run dev > ../front.log 2>&1 &
+      - run: nohup npm run dev -- --host 127.0.0.1 > ../front.log 2>&1 &
         working-directory: rfr-gql-client
       - run: ./gradlew e2e
         env:
-          WAIT_TIMEOUT: 300
+          RFR_STAND_TIMEOUT: 300
       - if: always()
         uses: actions/upload-artifact@v5
         with:
